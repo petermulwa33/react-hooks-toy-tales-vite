@@ -1,6 +1,6 @@
 import React from "react";
 
-function ToyCard(toy) {
+function ToyCard({toy ,onDeleteToy}) {
   return (
     <div className="card" data-testid="toy-card">
       <h2>{toy.name /* Toy's Name */}</h2>
@@ -10,8 +10,15 @@ function ToyCard(toy) {
         className="toy-avatar"
       />
       <p>{toy.likes /* Toy's Likes */} Likes </p>
-      <button className="like-btn">Like {"<3"}</button>
-      <button className="del-btn">Donate to GoodWill</button>
+      <button className="like-btn" 
+      onClick={() => onLikeToy(toy.id)} >
+        Like {"<3"}</button>
+      <button 
+      className="del-btn"
+      onClick={() => onDeleteToy(toy.id)}>
+        Donate to GoodWill
+
+      </button>
     </div>
   );
 }
